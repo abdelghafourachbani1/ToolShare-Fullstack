@@ -6,6 +6,7 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { QueryState } from '../../components/ui/QueryState'
 import { useAuth } from '../../hooks/useAuth'
 import { useTools } from '../../hooks/useTools'
+import { getCategories } from '../../utils/tools'
 
 const NEW_TOOL = {}
 
@@ -26,6 +27,7 @@ export function ManagerToolsPage() {
       {editedTool && (
         <ToolFormModal
           tool={editedTool === NEW_TOOL ? undefined : editedTool}
+          categories={getCategories(toolsQuery.data ?? [])}
           onClose={() => setEditedTool(null)}
         />
       )}
