@@ -6,6 +6,9 @@ import { getToken } from './tokenStorage'
 export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
 export const FORBIDDEN_EVENT = 'auth:forbidden'
 
+// Un 403 sur le profil signifie « compte désactivé » : la session le traite elle-même.
+export const PROFILE_PATH = '/auth/me'
+
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
   timeout: 15_000,
@@ -25,7 +28,7 @@ function notifyAuthError({ config, response }) {
 
   if (response?.status === 401) window.dispatchEvent(new Event(UNAUTHORIZED_EVENT))
   // Une lecture interdite mène à la page « accès refusé » ; une action interdite s'affiche sur place.
-  if (response?.status === 403 && config.method === 'get') {
+  if (response?.status === 403 && config.method === 'get' && config.url !== PROFILE_PATH) {
     window.dispatchEvent(new Event(FORBIDDEN_EVENT))
   }
 }

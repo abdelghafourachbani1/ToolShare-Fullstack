@@ -1,30 +1,41 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { UNAUTHORIZED_EVENT } from '../services/apiClient'
+import { useNavigate } from 'react-router-dom'
+import { FORBIDDEN_EVENT, UNAUTHORIZED_EVENT } from '../services/apiClient'
 import { authService } from '../services/auth.service'
 import { clearToken, getToken, setToken } from '../services/tokenStorage'
 import { AuthContext } from './AuthContext'
 
-const ANONYMOUS = { token: null, user: null, restoreError: null }
+// `notice` explique sur la page de connexion pourquoi la session s'est terminée.
+const ANONYMOUS = { token: null, user: null, restoreError: null, notice: null }
+
+const EXPIRED_NOTICE = 'Votre session a expiré. Reconnectez-vous pour continuer.'
+const DISABLED_NOTICE = 'Votre compte a été désactivé. Contactez votre administrateur.'
 
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
   const [session, setSession] = useState(() => ({ ...ANONYMOUS, token: getToken() }))
-  const { token, user, restoreError } = session
+  const { token, user, restoreError, notice } = session
 
   // Les données d'un compte ne doivent jamais rester en cache pour le suivant.
-  const logout = useCallback(() => {
-    clearToken()
-    queryClient.removeQueries()
-    setSession(ANONYMOUS)
-  }, [queryClient])
+  const endSession = useCallback(
+    (reason = null) => {
+      clearToken()
+      queryClient.removeQueries()
+      setSession({ ...ANONYMOUS, notice: reason })
+    },
+    [queryClient],
+  )
+
+  const logout = useCallback(() => endSession(), [endSession])
 
   const login = useCallback(
     async (credentials) => {
       const { token: newToken, user: newUser } = await authService.login(credentials)
       setToken(newToken)
       queryClient.removeQueries()
-      setSession({ token: newToken, user: newUser, restoreError: null })
+      setSession({ ...ANONYMOUS, token: newToken, user: newUser })
       return newUser
     },
     [queryClient],
@@ -39,19 +50,20 @@ export function AuthProvider({ children }) {
     authService
       .getProfile()
       .then((profile) => {
-        if (isCurrent) setSession({ token, user: profile, restoreError: null })
+        if (isCurrent) setSession({ ...ANONYMOUS, token, user: profile })
       })
       .catch((error) => {
         if (!isCurrent) return
-        // 401 : session expirée ; 403 : compte désactivé. Une panne réseau, elle, garde la session.
-        if (error.status === 401 || error.status === 403) logout()
-        else setSession({ token, user: null, restoreError: error })
+        // Le 401 est déjà traité par UNAUTHORIZED_EVENT. Une panne réseau, elle, garde la session.
+        if (error.status === 401) return
+        if (error.status === 403) endSession(DISABLED_NOTICE)
+        else setSession({ ...ANONYMOUS, token, restoreError: error })
       })
 
     return () => {
       isCurrent = false
     }
-  }, [isRestoring, token, logout])
+  }, [isRestoring, token, endSession])
 
   const retryRestore = useCallback(
     () => setSession((current) => ({ ...current, restoreError: null })),
@@ -59,9 +71,27 @@ export function AuthProvider({ children }) {
   )
 
   useEffect(() => {
-    window.addEventListener(UNAUTHORIZED_EVENT, logout)
-    return () => window.removeEventListener(UNAUTHORIZED_EVENT, logout)
-  }, [logout])
+    const handleUnauthorized = () => endSession(EXPIRED_NOTICE)
+    window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized)
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, handleUnauthorized)
+  }, [endSession])
+
+  // Lecture interdite : on relit le profil pour distinguer un compte désactivé d'un accès refusé.
+  // Cela met aussi à jour le magasin d'un manager qui vient d'être réaffecté.
+  useEffect(() => {
+    const handleForbidden = async () => {
+      try {
+        const profile = await authService.getProfile()
+        if (getToken() !== token) return
+        setSession({ ...ANONYMOUS, token, user: profile })
+        navigate('/403', { replace: true })
+      } catch (error) {
+        if (error.status === 403 && getToken() === token) endSession(DISABLED_NOTICE)
+      }
+    }
+    window.addEventListener(FORBIDDEN_EVENT, handleForbidden)
+    return () => window.removeEventListener(FORBIDDEN_EVENT, handleForbidden)
+  }, [token, navigate, endSession])
 
   const value = useMemo(
     () => ({
@@ -71,11 +101,12 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(user),
       isRestoring,
       restoreError,
+      notice,
       retryRestore,
       login,
       logout,
     }),
-    [user, token, isRestoring, restoreError, retryRestore, login, logout],
+    [user, token, isRestoring, restoreError, notice, retryRestore, login, logout],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>
