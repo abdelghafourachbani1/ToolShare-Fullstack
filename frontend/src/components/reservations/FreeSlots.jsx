@@ -8,12 +8,12 @@ export function FreeSlots({ request, onSelect }) {
 
   if (isPending) return <Loader label="Recherche d'autres dates…" />
   if (isError || slots.length === 0) {
-    return <p>Aucune autre date proche n'est libre pour cette durée. Essayez une période plus courte.</p>
+    return <p>Aucune autre date proche n'est libre pour cette durée et cette quantité. Réduisez l'une des deux.</p>
   }
 
   return (
     <div className="stack">
-      <p>Le matériel est libre pour la même durée à partir du :</p>
+      <p>Le matériel est libre pour la même durée et la même quantité à partir du :</p>
       <div className="actions">
         {slots.map((slot) => (
           <Button key={slot} variant="secondary" size="small" onClick={() => onSelect(slot)}>
