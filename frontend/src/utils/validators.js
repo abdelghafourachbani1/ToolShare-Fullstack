@@ -21,6 +21,16 @@ export const maxLength = (max) => (value) =>
 export const sameAs = (otherField, message) => (value, values) =>
   value === values[otherField] ? null : message
 
+export const integerBetween =
+  (min, max = Infinity) =>
+  (value) => {
+    const number = Number(value)
+    if (Number.isInteger(number) && number >= min && number <= max) return null
+    return max === Infinity
+      ? `Saisissez un nombre entier à partir de ${min}.`
+      : `Saisissez un nombre entier entre ${min} et ${max}.`
+  }
+
 export const notInPast = () => (value) =>
   new Date(value) >= new Date() ? null : 'Choisissez une date à venir.'
 

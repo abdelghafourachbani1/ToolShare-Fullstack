@@ -12,6 +12,7 @@ import { FormField } from '../ui/FormField'
 import { Pagination } from '../ui/Pagination'
 import { Select } from '../ui/Select'
 import { Table } from '../ui/Table'
+import { ChangeRoleModal } from './ChangeRoleModal'
 import { EditUserModal } from './EditUserModal'
 
 const ROLE_OPTIONS = Object.entries(ROLE_LABELS).map(([value, label]) => ({ value, label }))
@@ -22,6 +23,7 @@ export function UserManager({ users }) {
   const [search, setSearch] = useState('')
   const [role, setRole] = useState('')
   const [userToEdit, setUserToEdit] = useState(null)
+  const [userToChangeRole, setUserToChangeRole] = useState(null)
   const [userToToggle, setUserToToggle] = useState(null)
 
   const filteredUsers = useMemo(
@@ -52,6 +54,9 @@ export function UserManager({ users }) {
           <div className="actions">
             <Button variant="secondary" size="small" onClick={() => setUserToEdit(user)}>
               Modifier
+            </Button>
+            <Button variant="secondary" size="small" onClick={() => setUserToChangeRole(user)}>
+              Changer le rôle
             </Button>
             <Button
               variant={user.actif ? 'danger' : 'secondary'}
@@ -90,6 +95,9 @@ export function UserManager({ users }) {
       )}
       <Pagination {...pagination} />
       {userToEdit && <EditUserModal user={userToEdit} onClose={() => setUserToEdit(null)} />}
+      {userToChangeRole && (
+        <ChangeRoleModal user={userToChangeRole} onClose={() => setUserToChangeRole(null)} />
+      )}
       {userToToggle && (
         <ConfirmModal
           title={userToToggle.actif ? 'Désactiver ce compte ?' : 'Réactiver ce compte ?'}
