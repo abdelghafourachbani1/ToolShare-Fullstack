@@ -31,7 +31,7 @@ export function RegisterPage() {
     initialValues: { nom: '', email: '', motDePasse: '', confirmation: '' },
     schema: registerSchema,
     mutation,
-    toPayload: ({ nom, email, motDePasse }) => ({ nom: nom.trim(), email: email.trim(), motDePasse }),
+    toPayload: ({ nom, email, motDePasse }) => ({ nom, email, motDePasse }),
   })
 
   return (

@@ -15,6 +15,9 @@ export const email = () => (value) =>
 export const minLength = (min) => (value) =>
   value.length >= min ? null : `Saisissez au moins ${min} caractères.`
 
+export const maxLength = (max) => (value) =>
+  value.length <= max ? null : `Saisissez ${max} caractères au maximum.`
+
 export const sameAs = (otherField, message) => (value, values) =>
   value === values[otherField] ? null : message
 
@@ -34,7 +37,7 @@ export const notInPast = () => (value) =>
 export const isAfter = (otherField, message) => (value, values) =>
   !values[otherField] || new Date(value) > new Date(values[otherField]) ? null : message
 
-const validateField = (rules, value, values) => {
+export const validateField = (rules, value, values) => {
   for (const rule of rules) {
     const message = rule(value, values)
     if (message) return message

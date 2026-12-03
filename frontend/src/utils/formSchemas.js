@@ -3,6 +3,7 @@ import {
   email,
   integerBetween,
   isAfter,
+  maxLength,
   minLength,
   notInPast,
   required,
@@ -10,17 +11,33 @@ import {
   sameAs,
 } from './validators'
 
-const PASSWORD_MIN = 8
+// Longueurs alignées sur les limites de l'API (bcrypt ignore tout ce qui dépasse 72 octets).
+const LIMITS = {
+  name: 100,
+  email: 254,
+  passwordMin: 8,
+  passwordMax: 72,
+  toolReference: 50,
+  toolCategory: 50,
+  toolDescription: 500,
+  returnNotes: 500,
+  storeAddress: 200,
+}
 
+const nameRules = [required(), maxLength(LIMITS.name)]
+const emailRules = [required(), email(), maxLength(LIMITS.email)]
+const newPasswordRules = [required(), minLength(LIMITS.passwordMin), maxLength(LIMITS.passwordMax)]
+
+// L'ordre des champs suit celui de l'écran : le premier champ invalide reçoit le focus.
 export const loginSchema = {
-  email: [required(), email()],
+  email: emailRules,
   motDePasse: [required()],
 }
 
 export const registerSchema = {
-  nom: [required()],
-  email: [required(), email()],
-  motDePasse: [required(), minLength(PASSWORD_MIN)],
+  nom: nameRules,
+  email: emailRules,
+  motDePasse: newPasswordRules,
   confirmation: [required(), sameAs('motDePasse', 'Les deux mots de passe sont différents.')],
 }
 
@@ -32,17 +49,21 @@ export const getReservationSchema = (maxQuantity) => ({
 })
 
 export const toolSchema = {
-  reference: [required()],
-  nom: [required()],
+  reference: [required(), maxLength(LIMITS.toolReference)],
+  nom: nameRules,
+  categorie: [maxLength(LIMITS.toolCategory)],
   quantite: [required(), integerBetween(1)],
+  description: [maxLength(LIMITS.toolDescription)],
 }
 
 export const returnSchema = {
   etatConstate: [required("Indiquez l'état du matériel.")],
+  remarques: [maxLength(LIMITS.returnNotes)],
 }
 
 export const storeSchema = {
-  nom: [required()],
+  nom: nameRules,
+  localisation: [maxLength(LIMITS.storeAddress)],
 }
 
 export const assignManagerSchema = {
@@ -50,8 +71,8 @@ export const assignManagerSchema = {
 }
 
 export const editUserSchema = {
-  nom: [required()],
-  email: [required(), email()],
+  nom: nameRules,
+  email: emailRules,
 }
 
 export const roleSchema = {
@@ -61,6 +82,7 @@ export const roleSchema = {
 
 export const createUserSchema = {
   ...roleSchema,
-  ...editUserSchema,
-  motDePasse: [required(), minLength(PASSWORD_MIN)],
+  nom: nameRules,
+  email: emailRules,
+  motDePasse: newPasswordRules,
 }
