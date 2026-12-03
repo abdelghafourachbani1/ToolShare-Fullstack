@@ -27,3 +27,11 @@ export const toolSchema = {
 export const returnSchema = {
   etatConstate: [required("Indiquez l'état du matériel.")],
 }
+
+export const storeSchema = {
+  nom: [required()],
+}
+
+export const assignManagerSchema = {
+  manager: [required('Choisissez un manager.')],
+}

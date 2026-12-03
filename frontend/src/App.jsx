@@ -3,6 +3,7 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { ClientLayout } from './layouts/ClientLayout'
 import { ManagerLayout } from './layouts/ManagerLayout'
 import { PublicLayout } from './layouts/PublicLayout'
+import { AdminStoresPage } from './pages/admin/AdminStoresPage'
 import { MyReservationPage } from './pages/client/MyReservationPage'
 import { MyReservationsPage } from './pages/client/MyReservationsPage'
 import { StoreDetailPage } from './pages/client/StoreDetailPage'
@@ -61,7 +62,7 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route index element={<PlaceholderPage title="Réservations" />} />
             <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
-            <Route path="stores" element={<PlaceholderPage title="Magasins" />} />
+            <Route path="stores" element={<AdminStoresPage />} />
             <Route path="users" element={<PlaceholderPage title="Utilisateurs" />} />
           </Route>
         </Route>
