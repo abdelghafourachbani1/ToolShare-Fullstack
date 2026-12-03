@@ -11,6 +11,9 @@ import { ToolDetailPage } from './pages/client/ToolDetailPage'
 import { ToolsPage } from './pages/client/ToolsPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
+import { ManagerDashboardPage } from './pages/manager/ManagerDashboardPage'
+import { ManagerReservationPage } from './pages/manager/ManagerReservationPage'
+import { ManagerReservationsPage } from './pages/manager/ManagerReservationsPage'
 import { ManagerToolsPage } from './pages/manager/ManagerToolsPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { RegisterPage } from './pages/RegisterPage'
@@ -47,9 +50,9 @@ function App() {
 
         <Route path="manager" element={<RoleRoute role={ROLES.MANAGER} />}>
           <Route element={<ManagerLayout />}>
-            <Route index element={<PlaceholderPage title="Tableau de bord" />} />
-            <Route path="reservations" element={<PlaceholderPage title="Réservations" />} />
-            <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
+            <Route index element={<ManagerDashboardPage />} />
+            <Route path="reservations" element={<ManagerReservationsPage />} />
+            <Route path="reservations/:id" element={<ManagerReservationPage />} />
             <Route path="tools" element={<ManagerToolsPage />} />
           </Route>
         </Route>
