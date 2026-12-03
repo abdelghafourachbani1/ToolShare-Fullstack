@@ -1,17 +1,40 @@
 import { ROLES } from './roles'
-import { email, isAfter, minLength, notInPast, required, requiredIf, sameAs } from './validators'
+import {
+  email,
+  isAfter,
+  maxLength,
+  minLength,
+  notInPast,
+  required,
+  requiredIf,
+  sameAs,
+} from './validators'
 
-const PASSWORD_MIN = 8
+// Longueurs alignées sur les limites de l'API (bcrypt ignore tout ce qui dépasse 72 octets).
+const LIMITS = {
+  name: 100,
+  email: 254,
+  passwordMin: 8,
+  passwordMax: 72,
+  toolReference: 50,
+  toolDescription: 500,
+  storeAddress: 200,
+}
 
+const nameRules = [required(), maxLength(LIMITS.name)]
+const emailRules = [required(), email(), maxLength(LIMITS.email)]
+const newPasswordRules = [required(), minLength(LIMITS.passwordMin), maxLength(LIMITS.passwordMax)]
+
+// L'ordre des champs suit celui de l'écran : le premier champ invalide reçoit le focus.
 export const loginSchema = {
-  email: [required(), email()],
+  email: emailRules,
   motDePasse: [required()],
 }
 
 export const registerSchema = {
-  nom: [required()],
-  email: [required(), email()],
-  motDePasse: [required(), minLength(PASSWORD_MIN)],
+  nom: nameRules,
+  email: emailRules,
+  motDePasse: newPasswordRules,
   confirmation: [required(), sameAs('motDePasse', 'Les deux mots de passe sont différents.')],
 }
 
@@ -21,8 +44,9 @@ export const reservationSchema = {
 }
 
 export const toolSchema = {
-  reference: [required()],
-  nom: [required()],
+  reference: [required(), maxLength(LIMITS.toolReference)],
+  nom: nameRules,
+  description: [maxLength(LIMITS.toolDescription)],
 }
 
 export const returnSchema = {
@@ -30,7 +54,8 @@ export const returnSchema = {
 }
 
 export const storeSchema = {
-  nom: [required()],
+  nom: nameRules,
+  localisation: [maxLength(LIMITS.storeAddress)],
 }
 
 export const assignManagerSchema = {
@@ -38,13 +63,14 @@ export const assignManagerSchema = {
 }
 
 export const editUserSchema = {
-  nom: [required()],
-  email: [required(), email()],
+  nom: nameRules,
+  email: emailRules,
 }
 
 export const createUserSchema = {
-  ...editUserSchema,
-  motDePasse: [required(), minLength(PASSWORD_MIN)],
   role: [required()],
   magasin: [requiredIf(({ role }) => role === ROLES.MANAGER, 'Choisissez le magasin du manager.')],
+  nom: nameRules,
+  email: emailRules,
+  motDePasse: newPasswordRules,
 }
