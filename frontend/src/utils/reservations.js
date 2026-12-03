@@ -31,3 +31,10 @@ export const isLate = ({ statut, dateFin }) =>
 export const canHandOver = ({ statut }) => statut === STATUS.CONFIRMED
 
 export const canReturn = ({ statut }) => statut === STATUS.HANDED_OVER
+
+// Nombre de réservations par valeur de `getKey`, sous la forme { clé: nombre }.
+export const countBy = (reservations, getKey) =>
+  reservations.reduce((counts, reservation) => {
+    const key = getKey(reservation)
+    return { ...counts, [key]: (counts[key] ?? 0) + 1 }
+  }, {})
