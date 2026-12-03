@@ -15,6 +15,12 @@ export const minLength = (min) => (value) =>
 export const sameAs = (otherField, message) => (value, values) =>
   value === values[otherField] ? null : message
 
+export const notInPast = () => (value) =>
+  new Date(value) >= new Date() ? null : 'Choisissez une date à venir.'
+
+export const isAfter = (otherField, message) => (value, values) =>
+  !values[otherField] || new Date(value) > new Date(values[otherField]) ? null : message
+
 const validateField = (rules, value, values) => {
   for (const rule of rules) {
     const message = rule(value, values)

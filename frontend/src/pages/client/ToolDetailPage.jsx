@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { ReservationForm } from '../../components/reservations/ReservationForm'
 import { ToolAvailabilityBadge } from '../../components/tools/ToolAvailabilityBadge'
 import { Card } from '../../components/ui/Card'
 import { DefinitionList } from '../../components/ui/DefinitionList'
@@ -34,6 +35,13 @@ export function ToolDetailPage() {
                 ]}
               />
               {tool.description && <p>{tool.description}</p>}
+            </Card>
+            <Card title="Réserver ce matériel">
+              {tool.disponible ? (
+                <ReservationForm key={tool._id} tool={tool} />
+              ) : (
+                <p>Ce matériel est indisponible pour le moment. Il ne peut pas être réservé.</p>
+              )}
             </Card>
           </>
         )}
