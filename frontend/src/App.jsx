@@ -1,12 +1,12 @@
-import { ApiStatus } from './components/ApiStatus'
+import { Navbar } from './components/navigation/Navbar'
+import { HomePage } from './pages/HomePage'
 
 function App() {
   return (
-    <main>
-      <h1>ToolShare</h1>
-      <p>Réservation de matériel professionnel en magasin.</p>
-      <ApiStatus />
-    </main>
+    <>
+      <Navbar />
+      <HomePage />
+    </>
   )
 }
 
