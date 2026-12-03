@@ -9,7 +9,11 @@ export function CancelReservation({ reservation }) {
   const mutation = useCancelReservation()
 
   if (!canCancel(reservation) && !isConfirming) {
-    return <p className="muted">Une réservation peut être annulée tant qu'elle est confirmée et n'a pas commencé.</p>
+    return (
+      <p className="muted">
+        Seule une réservation en attente ou confirmée peut être annulée, avant son début.
+      </p>
+    )
   }
 
   return (
