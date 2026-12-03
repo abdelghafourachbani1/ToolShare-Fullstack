@@ -18,3 +18,8 @@ export const reservationSchema = {
   debut: [required(), notInPast()],
   fin: [required(), isAfter('debut', 'La fin doit être postérieure au début.')],
 }
+
+export const toolSchema = {
+  reference: [required()],
+  nom: [required()],
+}
