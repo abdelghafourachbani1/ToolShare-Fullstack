@@ -1,0 +1,15 @@
+import { email, minLength, required, sameAs } from './validators'
+
+const PASSWORD_MIN = 8
+
+export const loginSchema = {
+  email: [required(), email()],
+  motDePasse: [required()],
+}
+
+export const registerSchema = {
+  nom: [required()],
+  email: [required(), email()],
+  motDePasse: [required(), minLength(PASSWORD_MIN)],
+  confirmation: [required(), sameAs('motDePasse', 'Les deux mots de passe sont différents.')],
+}
