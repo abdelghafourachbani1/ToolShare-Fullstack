@@ -37,6 +37,10 @@ export const useCreateReservation = () => useApiMutation(reservationsService.cre
 
 export const useCancelReservation = () => useApiMutation(reservationsService.cancel, RESERVATION_KEYS)
 
+export const useHandOverReservation = () => useApiMutation(reservationsService.handOver, RESERVATION_KEYS)
+
+export const useReturnReservation = () => useApiMutation(reservationsService.returnTool, RESERVATION_KEYS)
+
 const DAYS_TO_TRY = 14
 const MAX_SUGGESTIONS = 3
 

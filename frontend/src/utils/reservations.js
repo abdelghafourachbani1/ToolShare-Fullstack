@@ -27,3 +27,7 @@ export const canCancel = ({ statut, dateDebut }) =>
 
 export const isLate = ({ statut, dateFin }) =>
   statut === STATUS.HANDED_OVER && new Date(dateFin) < new Date()
+
+export const canHandOver = ({ statut }) => statut === STATUS.CONFIRMED
+
+export const canReturn = ({ statut }) => statut === STATUS.HANDED_OVER
