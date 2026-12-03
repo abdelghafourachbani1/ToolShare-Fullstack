@@ -1,6 +1,9 @@
+import { Route, Routes } from 'react-router-dom'
 import { Navbar } from './components/navigation/Navbar'
 import { SessionActions } from './components/navigation/SessionActions'
 import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
 
 function App() {
   return (
@@ -8,7 +11,11 @@ function App() {
       <Navbar>
         <SessionActions />
       </Navbar>
-      <HomePage />
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
     </>
   )
 }

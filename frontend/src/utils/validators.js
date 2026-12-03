@@ -1,0 +1,32 @@
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Une règle reçoit (valeur, toutes les valeurs) et renvoie un message d'erreur ou null.
+export const required =
+  (message = 'Ce champ est obligatoire.') =>
+  (value) =>
+    String(value ?? '').trim() ? null : message
+
+export const email = () => (value) =>
+  EMAIL_PATTERN.test(value.trim()) ? null : 'Saisissez une adresse e-mail valide, par exemple nom@exemple.com.'
+
+export const minLength = (min) => (value) =>
+  value.length >= min ? null : `Saisissez au moins ${min} caractères.`
+
+export const sameAs = (otherField, message) => (value, values) =>
+  value === values[otherField] ? null : message
+
+const validateField = (rules, value, values) => {
+  for (const rule of rules) {
+    const message = rule(value, values)
+    if (message) return message
+  }
+  return null
+}
+
+// schema : { champ: [règles] }. Renvoie uniquement les champs en erreur.
+export const validateForm = (schema, values) =>
+  Object.fromEntries(
+    Object.entries(schema)
+      .map(([name, rules]) => [name, validateField(rules, values[name], values)])
+      .filter(([, message]) => message),
+  )
