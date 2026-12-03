@@ -1,13 +1,41 @@
 import { useQuery } from '@tanstack/react-query'
+import { ApiError } from '../services/ApiError'
 import { reservationsService } from '../services/reservations.service'
 import { addDays } from '../utils/dates'
 import { queryKeys } from '../utils/queryKeys'
+import { ROLES } from '../utils/roles'
 import { useApiMutation } from './useApiMutation'
+import { useAuth } from './useAuth'
 
 // Une réservation modifie aussi la disponibilité affichée du matériel.
 const RESERVATION_KEYS = [queryKeys.reservations, queryKeys.tools]
 
+// Client : ses réservations. Manager : celles de son magasin. Administrateur : toutes.
+export function useReservations() {
+  const { role } = useAuth()
+  return useQuery({
+    queryKey: [...queryKeys.reservations, 'list'],
+    queryFn: () => (role === ROLES.CLIENT ? reservationsService.getMine() : reservationsService.getAll()),
+  })
+}
+
+// L'API n'expose pas de lecture unitaire : le détail vient de la liste accessible à l'utilisateur.
+export function useReservation(id) {
+  const { data: reservations, error, isFetching, isPending, refetch } = useReservations()
+  const reservation = reservations?.find(({ _id }) => _id === id)
+  const isMissing = reservations && !reservation && !isFetching
+
+  return {
+    data: reservation,
+    isPending: isPending || (!reservation && isFetching),
+    error: isMissing ? new ApiError('Réservation introuvable.', { status: 404 }) : error,
+    refetch,
+  }
+}
+
 export const useCreateReservation = () => useApiMutation(reservationsService.create, RESERVATION_KEYS)
+
+export const useCancelReservation = () => useApiMutation(reservationsService.cancel, RESERVATION_KEYS)
 
 const DAYS_TO_TRY = 14
 const MAX_SUGGESTIONS = 3
