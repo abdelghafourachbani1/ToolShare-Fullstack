@@ -26,6 +26,7 @@ export function ReservationDetail({ backPath, renderActions }) {
               <DefinitionList
                 items={[
                   ['Référence du matériel', reservation.materiel?.reference],
+                  ['Quantité', reservation.quantite],
                   ['Magasin', reservation.magasin?.nom],
                   ['Client', reservation.utilisateur?.nom],
                   ['E-mail du client', reservation.utilisateur?.email],

@@ -26,6 +26,8 @@ export function ToolDetailPage() {
               <DefinitionList
                 items={[
                   ['Référence', tool.reference],
+                  ['Catégorie', tool.categorie],
+                  ["Nombre d'exemplaires", tool.quantite],
                   [
                     'Magasin',
                     storeNames[tool.magasin] && (
