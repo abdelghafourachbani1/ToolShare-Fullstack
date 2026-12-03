@@ -54,9 +54,13 @@ export const editUserSchema = {
   email: [required(), email()],
 }
 
-export const createUserSchema = {
-  ...editUserSchema,
-  motDePasse: [required(), minLength(PASSWORD_MIN)],
+export const roleSchema = {
   role: [required()],
   magasin: [requiredIf(({ role }) => role === ROLES.MANAGER, 'Choisissez le magasin du manager.')],
+}
+
+export const createUserSchema = {
+  ...roleSchema,
+  ...editUserSchema,
+  motDePasse: [required(), minLength(PASSWORD_MIN)],
 }
