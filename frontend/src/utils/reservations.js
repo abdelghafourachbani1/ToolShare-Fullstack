@@ -25,6 +25,8 @@ export const CONDITION_OPTIONS = Object.entries(CONDITION_LABELS).map(([value, l
 export const getConditionLabel = (condition) => CONDITION_LABELS[condition]
 
 // Règles de l'API, reprises pour n'afficher que les actions possibles.
+export const isPendingRequest = ({ statut }) => statut === STATUS.PENDING
+
 export const canCancel = ({ statut, dateDebut }) =>
   [STATUS.PENDING, STATUS.CONFIRMED].includes(statut) && new Date(dateDebut) > new Date()
 
