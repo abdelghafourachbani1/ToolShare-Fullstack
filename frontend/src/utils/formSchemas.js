@@ -1,4 +1,4 @@
-import { email, isAfter, minLength, notInPast, required, sameAs } from './validators'
+import { email, integerBetween, isAfter, minLength, notInPast, required, sameAs } from './validators'
 
 const PASSWORD_MIN = 8
 
@@ -14,14 +14,17 @@ export const registerSchema = {
   confirmation: [required(), sameAs('motDePasse', 'Les deux mots de passe sont différents.')],
 }
 
-export const reservationSchema = {
+// La quantité est limitée au nombre d'exemplaires du matériel.
+export const getReservationSchema = (maxQuantity) => ({
   debut: [required(), notInPast()],
   fin: [required(), isAfter('debut', 'La fin doit être postérieure au début.')],
-}
+  quantite: [required(), integerBetween(1, maxQuantity)],
+})
 
 export const toolSchema = {
   reference: [required()],
   nom: [required()],
+  quantite: [required(), integerBetween(1)],
 }
 
 export const returnSchema = {

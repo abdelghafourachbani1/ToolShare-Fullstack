@@ -13,7 +13,7 @@ import { ToolFilters } from './ToolFilters'
 
 export function ToolManager({ tools, onEdit }) {
   const [toolToRemove, setToolToRemove] = useState(null)
-  const { filteredTools, filterField } = useToolFilters(tools)
+  const { filteredTools, filterField, categories } = useToolFilters(tools)
   const { pageItems, pagination } = usePagination(filteredTools)
   const availabilityMutation = useSetToolAvailable()
   const removeMutation = useRemoveTool()
@@ -26,6 +26,8 @@ export function ToolManager({ tools, onEdit }) {
   const columns = [
     { key: 'reference', header: 'Référence' },
     { key: 'nom', header: 'Nom' },
+    { key: 'categorie', header: 'Catégorie', render: ({ categorie }) => categorie || '–' },
+    { key: 'quantite', header: 'Quantité' },
     { key: 'etat', header: 'Disponibilité', render: (tool) => <ToolAvailabilityBadge tool={tool} /> },
     {
       key: 'actions',
@@ -53,7 +55,7 @@ export function ToolManager({ tools, onEdit }) {
 
   return (
     <div className="stack">
-      <ToolFilters filterField={filterField} />
+      <ToolFilters filterField={filterField} categories={categories} />
       {availabilityMutation.isError && <ErrorMessage error={availabilityMutation.error} />}
       {filteredTools.length === 0 ? (
         <EmptyState title="Aucun matériel ne correspond à ces filtres." />
