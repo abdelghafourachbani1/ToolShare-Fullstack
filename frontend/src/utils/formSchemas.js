@@ -24,4 +24,5 @@ export const getReservationSchema = (maxQuantity) => ({
 export const toolSchema = {
   reference: [required()],
   nom: [required()],
+  quantite: [required(), integerBetween(1)],
 }
