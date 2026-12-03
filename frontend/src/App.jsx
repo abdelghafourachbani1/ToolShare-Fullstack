@@ -1,121 +1,75 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Route, Routes } from 'react-router-dom'
+import { AdminLayout } from './layouts/AdminLayout'
+import { ClientLayout } from './layouts/ClientLayout'
+import { ManagerLayout } from './layouts/ManagerLayout'
+import { PublicLayout } from './layouts/PublicLayout'
+import { AdminReservationPage } from './pages/admin/AdminReservationPage'
+import { AdminReservationsPage } from './pages/admin/AdminReservationsPage'
+import { AdminStoresPage } from './pages/admin/AdminStoresPage'
+import { AdminUsersPage } from './pages/admin/AdminUsersPage'
+import { MyReservationPage } from './pages/client/MyReservationPage'
+import { MyReservationsPage } from './pages/client/MyReservationsPage'
+import { StoreDetailPage } from './pages/client/StoreDetailPage'
+import { StoresPage } from './pages/client/StoresPage'
+import { ToolDetailPage } from './pages/client/ToolDetailPage'
+import { ToolsPage } from './pages/client/ToolsPage'
+import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
+import { ManagerDashboardPage } from './pages/manager/ManagerDashboardPage'
+import { ManagerReservationPage } from './pages/manager/ManagerReservationPage'
+import { ManagerReservationsPage } from './pages/manager/ManagerReservationsPage'
+import { ManagerToolsPage } from './pages/manager/ManagerToolsPage'
+import { RegisterPage } from './pages/RegisterPage'
+import { ForbiddenPage, NotFoundPage } from './pages/StatusPage'
+import { GuestRoute } from './routes/GuestRoute'
+import { PrivateRoute } from './routes/PrivateRoute'
+import { RoleRoute } from './routes/RoleRoute'
+import { ROLES } from './utils/roles'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route index element={<HomePage />} />
+        <Route element={<GuestRoute />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
+        <Route path="403" element={<ForbiddenPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
 
-      <div className="ticks"></div>
+      <Route element={<PrivateRoute />}>
+        <Route element={<RoleRoute role={ROLES.CLIENT} />}>
+          <Route element={<ClientLayout />}>
+            <Route path="stores" element={<StoresPage />} />
+            <Route path="stores/:id" element={<StoreDetailPage />} />
+            <Route path="tools" element={<ToolsPage />} />
+            <Route path="tools/:id" element={<ToolDetailPage />} />
+            <Route path="reservations" element={<MyReservationsPage />} />
+            <Route path="reservations/:id" element={<MyReservationPage />} />
+          </Route>
+        </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <Route path="manager" element={<RoleRoute role={ROLES.MANAGER} />}>
+          <Route element={<ManagerLayout />}>
+            <Route index element={<ManagerDashboardPage />} />
+            <Route path="reservations" element={<ManagerReservationsPage />} />
+            <Route path="reservations/:id" element={<ManagerReservationPage />} />
+            <Route path="tools" element={<ManagerToolsPage />} />
+          </Route>
+        </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <Route path="admin" element={<RoleRoute role={ROLES.ADMIN} />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<AdminReservationsPage />} />
+            <Route path="reservations/:id" element={<AdminReservationPage />} />
+            <Route path="stores" element={<AdminStoresPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
+          </Route>
+        </Route>
+      </Route>
+    </Routes>
   )
 }
 
