@@ -1,4 +1,5 @@
-import { email, isAfter, minLength, notInPast, required, sameAs } from './validators'
+import { ROLES } from './roles'
+import { email, isAfter, minLength, notInPast, required, requiredIf, sameAs } from './validators'
 
 const PASSWORD_MIN = 8
 
@@ -34,4 +35,16 @@ export const storeSchema = {
 
 export const assignManagerSchema = {
   manager: [required('Choisissez un manager.')],
+}
+
+export const editUserSchema = {
+  nom: [required()],
+  email: [required(), email()],
+}
+
+export const createUserSchema = {
+  ...editUserSchema,
+  motDePasse: [required(), minLength(PASSWORD_MIN)],
+  role: [required()],
+  magasin: [requiredIf(({ role }) => role === ROLES.MANAGER, 'Choisissez le magasin du manager.')],
 }
