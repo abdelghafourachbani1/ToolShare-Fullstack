@@ -1,0 +1,37 @@
+/* Charte graphique : toutes les couleurs et tailles de l'application se règlent ici. */
+:root {
+  --color-ink: #1b2a2f;
+  --color-muted: #58676c;
+  --color-page: #f3f5f4;
+  --color-surface: #ffffff;
+  --color-border: #d5dcdb;
+  --color-control-border: #859396;
+
+  --color-primary: #12505b;
+  --color-primary-hover: #0c3b44;
+  --color-primary-soft: #e0edee;
+  --color-accent: #f2a516;
+
+  --color-info: #1c4f86;
+  --color-info-soft: #e3edf8;
+  --color-success: #1e6540;
+  --color-success-soft: #e0f1e7;
+  --color-warning: #7d4e00;
+  --color-warning-soft: #fdf0d3;
+  --color-danger: #a82a21;
+  --color-danger-hover: #861f18;
+  --color-danger-soft: #fbe7e5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius: 8px;
+  --navbar-height: 60px;
+  --sidebar-width: 230px;
+  --content-width: 1160px;
+}
