@@ -3,6 +3,8 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { ClientLayout } from './layouts/ClientLayout'
 import { ManagerLayout } from './layouts/ManagerLayout'
 import { PublicLayout } from './layouts/PublicLayout'
+import { AdminReservationPage } from './pages/admin/AdminReservationPage'
+import { AdminReservationsPage } from './pages/admin/AdminReservationsPage'
 import { AdminStoresPage } from './pages/admin/AdminStoresPage'
 import { AdminUsersPage } from './pages/admin/AdminUsersPage'
 import { MyReservationPage } from './pages/client/MyReservationPage'
@@ -17,7 +19,6 @@ import { ManagerDashboardPage } from './pages/manager/ManagerDashboardPage'
 import { ManagerReservationPage } from './pages/manager/ManagerReservationPage'
 import { ManagerReservationsPage } from './pages/manager/ManagerReservationsPage'
 import { ManagerToolsPage } from './pages/manager/ManagerToolsPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ForbiddenPage, NotFoundPage } from './pages/StatusPage'
 import { GuestRoute } from './routes/GuestRoute'
@@ -61,8 +62,8 @@ function App() {
 
         <Route path="admin" element={<RoleRoute role={ROLES.ADMIN} />}>
           <Route element={<AdminLayout />}>
-            <Route index element={<PlaceholderPage title="Réservations" />} />
-            <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
+            <Route index element={<AdminReservationsPage />} />
+            <Route path="reservations/:id" element={<AdminReservationPage />} />
             <Route path="stores" element={<AdminStoresPage />} />
             <Route path="users" element={<AdminUsersPage />} />
           </Route>

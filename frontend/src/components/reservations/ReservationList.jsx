@@ -29,13 +29,14 @@ const buildColumns = ({ basePath, showClient, showStore }) => [
 ]
 
 // `basePath` : préfixe des pages de détail dans l'espace courant.
-export function ReservationList({ reservations, basePath, showClient = false, showStore = false }) {
+// `stores` : magasins proposés dans le filtre (administrateur).
+export function ReservationList({ reservations, basePath, showClient = false, showStore = false, stores }) {
   const { filteredReservations, filterField } = useReservationFilters(reservations)
   const { pageItems, pagination } = usePagination(filteredReservations)
 
   return (
     <div className="stack">
-      <ReservationFilters filterField={filterField} showClient={showClient} />
+      <ReservationFilters filterField={filterField} showClient={showClient} stores={stores} />
       {filteredReservations.length === 0 ? (
         <EmptyState title="Aucune réservation ne correspond à ces filtres." />
       ) : (
