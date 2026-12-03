@@ -1,22 +1,62 @@
 import { Route, Routes } from 'react-router-dom'
-import { Navbar } from './components/navigation/Navbar'
-import { SessionActions } from './components/navigation/SessionActions'
+import { AdminLayout } from './layouts/AdminLayout'
+import { ClientLayout } from './layouts/ClientLayout'
+import { ManagerLayout } from './layouts/ManagerLayout'
+import { PublicLayout } from './layouts/PublicLayout'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
+import { PlaceholderPage } from './pages/PlaceholderPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { ForbiddenPage, NotFoundPage } from './pages/StatusPage'
+import { GuestRoute } from './routes/GuestRoute'
+import { PrivateRoute } from './routes/PrivateRoute'
+import { RoleRoute } from './routes/RoleRoute'
+import { ROLES } from './utils/roles'
 
 function App() {
   return (
-    <>
-      <Navbar>
-        <SessionActions />
-      </Navbar>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-    </>
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route index element={<HomePage />} />
+        <Route element={<GuestRoute />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
+        <Route path="403" element={<ForbiddenPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      <Route element={<PrivateRoute />}>
+        <Route element={<RoleRoute role={ROLES.CLIENT} />}>
+          <Route element={<ClientLayout />}>
+            <Route path="stores" element={<PlaceholderPage title="Magasins" />} />
+            <Route path="stores/:id" element={<PlaceholderPage title="Magasin" />} />
+            <Route path="tools" element={<PlaceholderPage title="Matériel" />} />
+            <Route path="tools/:id" element={<PlaceholderPage title="Fiche matériel" />} />
+            <Route path="reservations" element={<PlaceholderPage title="Mes réservations" />} />
+            <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
+          </Route>
+        </Route>
+
+        <Route path="manager" element={<RoleRoute role={ROLES.MANAGER} />}>
+          <Route element={<ManagerLayout />}>
+            <Route index element={<PlaceholderPage title="Tableau de bord" />} />
+            <Route path="reservations" element={<PlaceholderPage title="Réservations" />} />
+            <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
+            <Route path="tools" element={<PlaceholderPage title="Matériel" />} />
+          </Route>
+        </Route>
+
+        <Route path="admin" element={<RoleRoute role={ROLES.ADMIN} />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<PlaceholderPage title="Réservations" />} />
+            <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
+            <Route path="stores" element={<PlaceholderPage title="Magasins" />} />
+            <Route path="users" element={<PlaceholderPage title="Utilisateurs" />} />
+          </Route>
+        </Route>
+      </Route>
+    </Routes>
   )
 }
 
