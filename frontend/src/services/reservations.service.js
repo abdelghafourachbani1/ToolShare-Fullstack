@@ -19,6 +19,6 @@ export const reservationsService = {
   confirm: (id) => apiClient.patch(`/reservations/${id}/confirmer`).then(toReservation),
   refuse: (id) => apiClient.patch(`/reservations/${id}/refuser`).then(toReservation),
   handOver: (id) => apiClient.patch(`/reservations/${id}/remise`).then(toReservation),
-  returnTool: ({ id, etatConstate }) =>
-    apiClient.patch(`/reservations/${id}/retour`, { etatConstate }).then(toReservation),
+  returnTool: ({ id, ...payload }) =>
+    apiClient.patch(`/reservations/${id}/retour`, payload).then(toReservation),
 }

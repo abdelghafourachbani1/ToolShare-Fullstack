@@ -35,6 +35,7 @@ export function ReservationDetail({ backPath, renderActions }) {
                   ['Remis le', formatDateTime(reservation.dateSortieReelle)],
                   ['Retourné le', formatDateTime(reservation.dateRetourReelle)],
                   ['État au retour', getConditionLabel(reservation.etatConstate)],
+                  ['Remarques au retour', reservation.remarques],
                 ]}
               />
             </Card>
