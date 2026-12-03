@@ -8,3 +8,6 @@ export const useUsers = () => useQuery({ queryKey: queryKeys.users, queryFn: use
 const USER_KEYS = [queryKeys.users]
 
 export const useAssignStore = () => useApiMutation(usersService.assignStore, USER_KEYS)
+export const useCreateUser = () => useApiMutation(usersService.create, USER_KEYS)
+export const useUpdateUser = () => useApiMutation(usersService.update, USER_KEYS)
+export const useSetUserActive = () => useApiMutation(usersService.setActive, USER_KEYS)

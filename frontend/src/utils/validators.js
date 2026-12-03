@@ -6,6 +6,9 @@ export const required =
   (value) =>
     String(value ?? '').trim() ? null : message
 
+export const requiredIf = (isRequired, message) => (value, values) =>
+  isRequired(values) ? required(message)(value) : null
+
 export const email = () => (value) =>
   EMAIL_PATTERN.test(value.trim()) ? null : 'Saisissez une adresse e-mail valide, par exemple nom@exemple.com.'
 
