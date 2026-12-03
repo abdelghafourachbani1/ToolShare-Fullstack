@@ -23,3 +23,7 @@ export const toolSchema = {
   reference: [required()],
   nom: [required()],
 }
+
+export const returnSchema = {
+  etatConstate: [required("Indiquez l'état du matériel.")],
+}
