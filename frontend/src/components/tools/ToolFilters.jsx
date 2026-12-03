@@ -7,10 +7,16 @@ const AVAILABILITY_OPTIONS = [
 ]
 
 // `stores` n'est fourni que si la liste couvre plusieurs magasins.
-export function ToolFilters({ filterField, stores }) {
+export function ToolFilters({ filterField, categories, stores }) {
   return (
     <div className="filters">
       <FormField label="Rechercher" type="search" placeholder="Nom ou référence" {...filterField('search')} />
+      <Select
+        label="Catégorie"
+        placeholder="Toutes"
+        options={categories.map((category) => ({ value: category, label: category }))}
+        {...filterField('category')}
+      />
       <Select
         label="Disponibilité"
         placeholder="Toutes"
