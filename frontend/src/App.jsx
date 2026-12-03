@@ -3,6 +3,8 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { ClientLayout } from './layouts/ClientLayout'
 import { ManagerLayout } from './layouts/ManagerLayout'
 import { PublicLayout } from './layouts/PublicLayout'
+import { MyReservationPage } from './pages/client/MyReservationPage'
+import { MyReservationsPage } from './pages/client/MyReservationsPage'
 import { StoreDetailPage } from './pages/client/StoreDetailPage'
 import { StoresPage } from './pages/client/StoresPage'
 import { ToolDetailPage } from './pages/client/ToolDetailPage'
@@ -37,8 +39,8 @@ function App() {
             <Route path="stores/:id" element={<StoreDetailPage />} />
             <Route path="tools" element={<ToolsPage />} />
             <Route path="tools/:id" element={<ToolDetailPage />} />
-            <Route path="reservations" element={<PlaceholderPage title="Mes réservations" />} />
-            <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
+            <Route path="reservations" element={<MyReservationsPage />} />
+            <Route path="reservations/:id" element={<MyReservationPage />} />
           </Route>
         </Route>
 
