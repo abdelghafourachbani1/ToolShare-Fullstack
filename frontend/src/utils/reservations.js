@@ -1,16 +1,19 @@
 export const STATUS = {
+  PENDING: 'EN_ATTENTE',
   CONFIRMED: 'CONFIRMEE',
   HANDED_OVER: 'EN_COURS',
   RETURNED: 'TERMINEE',
   CANCELLED: 'ANNULEE',
+  REFUSED: 'REFUSEE',
 }
 
-// L'API confirme une réservation dès sa création : il n'existe pas de statut « en attente ».
 export const STATUS_DISPLAY = {
-  [STATUS.CONFIRMED]: { label: 'Confirmée', tone: 'info' },
-  [STATUS.HANDED_OVER]: { label: 'Remise', tone: 'warning' },
-  [STATUS.RETURNED]: { label: 'Retournée', tone: 'success' },
+  [STATUS.PENDING]: { label: 'En attente', tone: 'warning' },
+  [STATUS.CONFIRMED]: { label: 'Confirmée', tone: 'success' },
+  [STATUS.HANDED_OVER]: { label: 'Remise', tone: 'info' },
+  [STATUS.RETURNED]: { label: 'Retournée', tone: 'neutral' },
   [STATUS.CANCELLED]: { label: 'Annulée', tone: 'neutral' },
+  [STATUS.REFUSED]: { label: 'Refusée', tone: 'danger' },
 }
 
 export const STATUS_OPTIONS = Object.entries(STATUS_DISPLAY).map(([value, { label }]) => ({ value, label }))
@@ -23,7 +26,7 @@ export const getConditionLabel = (condition) => CONDITION_LABELS[condition]
 
 // Règles de l'API, reprises pour n'afficher que les actions possibles.
 export const canCancel = ({ statut, dateDebut }) =>
-  statut === STATUS.CONFIRMED && new Date(dateDebut) > new Date()
+  [STATUS.PENDING, STATUS.CONFIRMED].includes(statut) && new Date(dateDebut) > new Date()
 
 export const isLate = ({ statut, dateFin }) =>
   statut === STATUS.HANDED_OVER && new Date(dateFin) < new Date()

@@ -38,7 +38,7 @@ export function ReservationForm({ tool }) {
   if (mutation.isSuccess) {
     return (
       <Alert tone="success">
-        <p>Votre réservation est confirmée.</p>
+        <p>Votre demande est enregistrée. Le magasin doit maintenant la confirmer.</p>
         <ButtonLink to="/reservations" size="small">
           Voir mes réservations
         </ButtonLink>
