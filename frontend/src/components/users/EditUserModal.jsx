@@ -5,7 +5,6 @@ import { Form } from '../ui/Form'
 import { FormField } from '../ui/FormField'
 import { Modal } from '../ui/Modal'
 
-// L'API interdit de changer le rôle d'un compte existant : seuls le nom et l'e-mail sont modifiables.
 export function EditUserModal({ user, onClose }) {
   const mutation = useUpdateUser()
   const { field, handleSubmit } = useForm({

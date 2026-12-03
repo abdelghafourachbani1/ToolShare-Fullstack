@@ -3,16 +3,17 @@ import { useReturnReservation } from '../../hooks/useReservations'
 import { returnSchema } from '../../utils/formSchemas'
 import { CONDITION_OPTIONS } from '../../utils/reservations'
 import { Form } from '../ui/Form'
+import { FormField } from '../ui/FormField'
 import { Modal } from '../ui/Modal'
 import { Select } from '../ui/Select'
 
 export function ReturnModal({ reservation, onClose }) {
   const mutation = useReturnReservation()
   const { field, handleSubmit } = useForm({
-    initialValues: { etatConstate: '' },
+    initialValues: { etatConstate: '', remarques: '' },
     schema: returnSchema,
     mutation,
-    toPayload: ({ etatConstate }) => ({ id: reservation._id, etatConstate }),
+    toPayload: (values) => ({ id: reservation._id, ...values }),
     onSuccess: onClose,
   })
 
@@ -26,6 +27,7 @@ export function ReturnModal({ reservation, onClose }) {
           hint="Un matériel endommagé devient indisponible jusqu'à sa remise en service."
           {...field('etatConstate')}
         />
+        <FormField label="Remarques (facultatif)" as="textarea" {...field('remarques')} />
       </Form>
     </Modal>
   )
