@@ -14,3 +14,8 @@ export const toDateTimeInput = (date) => {
 export const hoursBetween = (start, end) => (new Date(end) - new Date(start)) / HOUR_MS
 
 export const addDays = (date, days) => new Date(new Date(date).getTime() + days * DAY_MS)
+
+// Bornes d'une journée saisie dans un <input type="date">, dans le fuseau de l'utilisateur.
+export const startOfDay = (day) => new Date(`${day}T00:00`)
+
+export const endOfDay = (day) => new Date(`${day}T23:59:59.999`)

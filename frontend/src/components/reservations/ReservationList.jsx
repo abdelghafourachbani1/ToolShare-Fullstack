@@ -8,9 +8,12 @@ import { Table } from '../ui/Table'
 import { ReservationFilters } from './ReservationFilters'
 import { ReservationStatus } from './ReservationStatus'
 
-const buildColumns = (basePath) => [
+const buildColumns = ({ basePath, showClient, showStore }) => [
   { key: 'materiel', header: 'Matériel', render: ({ materiel }) => materiel?.nom ?? 'Matériel supprimé' },
-  { key: 'magasin', header: 'Magasin', render: ({ magasin }) => magasin?.nom },
+  ...(showClient
+    ? [{ key: 'client', header: 'Client', render: ({ utilisateur }) => utilisateur?.nom ?? 'Compte supprimé' }]
+    : []),
+  ...(showStore ? [{ key: 'magasin', header: 'Magasin', render: ({ magasin }) => magasin?.nom }] : []),
   { key: 'debut', header: 'Début', render: ({ dateDebut }) => formatDateTime(dateDebut) },
   { key: 'fin', header: 'Fin', render: ({ dateFin }) => formatDateTime(dateFin) },
   { key: 'statut', header: 'Statut', render: (reservation) => <ReservationStatus reservation={reservation} /> },
@@ -26,17 +29,21 @@ const buildColumns = (basePath) => [
 ]
 
 // `basePath` : préfixe des pages de détail dans l'espace courant.
-export function ReservationList({ reservations, basePath }) {
+export function ReservationList({ reservations, basePath, showClient = false, showStore = false }) {
   const { filteredReservations, filterField } = useReservationFilters(reservations)
   const { pageItems, pagination } = usePagination(filteredReservations)
 
   return (
     <div className="stack">
-      <ReservationFilters filterField={filterField} />
+      <ReservationFilters filterField={filterField} showClient={showClient} />
       {filteredReservations.length === 0 ? (
         <EmptyState title="Aucune réservation ne correspond à ces filtres." />
       ) : (
-        <Table caption="Réservations" columns={buildColumns(basePath)} rows={pageItems} />
+        <Table
+          caption="Réservations"
+          columns={buildColumns({ basePath, showClient, showStore })}
+          rows={pageItems}
+        />
       )}
       <Pagination {...pagination} />
     </div>

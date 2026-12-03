@@ -13,7 +13,7 @@ export function MyReservationsPage() {
         <ButtonLink to="/tools">Nouvelle réservation</ButtonLink>
       </PageHeader>
       <QueryState query={reservationsQuery} emptyTitle="Vous n'avez pas encore de réservation.">
-        {(reservations) => <ReservationList reservations={reservations} basePath="/reservations" />}
+        {(reservations) => <ReservationList reservations={reservations} basePath="/reservations" showStore />}
       </QueryState>
     </>
   )

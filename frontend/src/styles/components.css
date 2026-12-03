@@ -345,3 +345,17 @@ textarea.field__control {
 .definition-list dd {
   font-weight: 600;
 }
+
+/* Compteurs */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.stat-grid__value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
