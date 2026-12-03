@@ -1,6 +1,7 @@
 import { ROLES } from './roles'
 import {
   email,
+  integerBetween,
   isAfter,
   maxLength,
   minLength,
@@ -17,7 +18,9 @@ const LIMITS = {
   passwordMin: 8,
   passwordMax: 72,
   toolReference: 50,
+  toolCategory: 50,
   toolDescription: 500,
+  returnNotes: 500,
   storeAddress: 200,
 }
 
@@ -38,19 +41,24 @@ export const registerSchema = {
   confirmation: [required(), sameAs('motDePasse', 'Les deux mots de passe sont différents.')],
 }
 
-export const reservationSchema = {
+// La quantité est limitée au nombre d'exemplaires du matériel.
+export const getReservationSchema = (maxQuantity) => ({
   debut: [required(), notInPast()],
   fin: [required(), isAfter('debut', 'La fin doit être postérieure au début.')],
-}
+  quantite: [required(), integerBetween(1, maxQuantity)],
+})
 
 export const toolSchema = {
   reference: [required(), maxLength(LIMITS.toolReference)],
   nom: nameRules,
+  categorie: [maxLength(LIMITS.toolCategory)],
+  quantite: [required(), integerBetween(1)],
   description: [maxLength(LIMITS.toolDescription)],
 }
 
 export const returnSchema = {
   etatConstate: [required("Indiquez l'état du matériel.")],
+  remarques: [maxLength(LIMITS.returnNotes)],
 }
 
 export const storeSchema = {
@@ -67,9 +75,13 @@ export const editUserSchema = {
   email: emailRules,
 }
 
-export const createUserSchema = {
+export const roleSchema = {
   role: [required()],
   magasin: [requiredIf(({ role }) => role === ROLES.MANAGER, 'Choisissez le magasin du manager.')],
+}
+
+export const createUserSchema = {
+  ...roleSchema,
   nom: nameRules,
   email: emailRules,
   motDePasse: newPasswordRules,

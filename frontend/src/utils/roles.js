@@ -15,3 +15,6 @@ export const ROLE_HOME = {
   [ROLES.MANAGER]: '/manager',
   [ROLES.CLIENT]: '/stores',
 }
+
+// L'API n'accepte un magasin que pour un manager.
+export const toRolePayload = ({ role, magasin }) => (role === ROLES.MANAGER ? { role, magasin } : { role })
