@@ -1,4 +1,4 @@
-import { email, minLength, required, sameAs } from './validators'
+import { email, isAfter, minLength, notInPast, required, sameAs } from './validators'
 
 const PASSWORD_MIN = 8
 
@@ -12,4 +12,9 @@ export const registerSchema = {
   email: [required(), email()],
   motDePasse: [required(), minLength(PASSWORD_MIN)],
   confirmation: [required(), sameAs('motDePasse', 'Les deux mots de passe sont différents.')],
+}
+
+export const reservationSchema = {
+  debut: [required(), notInPast()],
+  fin: [required(), isAfter('debut', 'La fin doit être postérieure au début.')],
 }
