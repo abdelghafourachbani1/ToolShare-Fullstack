@@ -3,6 +3,10 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { ClientLayout } from './layouts/ClientLayout'
 import { ManagerLayout } from './layouts/ManagerLayout'
 import { PublicLayout } from './layouts/PublicLayout'
+import { StoreDetailPage } from './pages/client/StoreDetailPage'
+import { StoresPage } from './pages/client/StoresPage'
+import { ToolDetailPage } from './pages/client/ToolDetailPage'
+import { ToolsPage } from './pages/client/ToolsPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
@@ -29,10 +33,10 @@ function App() {
       <Route element={<PrivateRoute />}>
         <Route element={<RoleRoute role={ROLES.CLIENT} />}>
           <Route element={<ClientLayout />}>
-            <Route path="stores" element={<PlaceholderPage title="Magasins" />} />
-            <Route path="stores/:id" element={<PlaceholderPage title="Magasin" />} />
-            <Route path="tools" element={<PlaceholderPage title="Matériel" />} />
-            <Route path="tools/:id" element={<PlaceholderPage title="Fiche matériel" />} />
+            <Route path="stores" element={<StoresPage />} />
+            <Route path="stores/:id" element={<StoreDetailPage />} />
+            <Route path="tools" element={<ToolsPage />} />
+            <Route path="tools/:id" element={<ToolDetailPage />} />
             <Route path="reservations" element={<PlaceholderPage title="Mes réservations" />} />
             <Route path="reservations/:id" element={<PlaceholderPage title="Réservation" />} />
           </Route>
