@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Card } from '../components/ui/Card'
 import { Form } from '../components/ui/Form'
 import { FormField } from '../components/ui/FormField'
@@ -7,15 +7,11 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { useAuth } from '../hooks/useAuth'
 import { useForm } from '../hooks/useForm'
 import { loginSchema } from '../utils/formSchemas'
-import { ROLE_HOME } from '../utils/roles'
 
 export function LoginPage() {
   const { login } = useAuth()
-  const navigate = useNavigate()
-  const mutation = useMutation({
-    mutationFn: login,
-    onSuccess: (user) => navigate(ROLE_HOME[user.role], { replace: true }),
-  })
+  // Une fois la session ouverte, GuestRoute redirige vers l'espace du rôle.
+  const mutation = useMutation({ mutationFn: login })
   const { field, handleSubmit } = useForm({
     initialValues: { email: '', motDePasse: '' },
     schema: loginSchema,

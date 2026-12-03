@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Card } from '../components/ui/Card'
 import { Form } from '../components/ui/Form'
 import { FormField } from '../components/ui/FormField'
@@ -9,7 +9,6 @@ import { useForm } from '../hooks/useForm'
 import { ApiError } from '../services/ApiError'
 import { authService } from '../services/auth.service'
 import { registerSchema } from '../utils/formSchemas'
-import { ROLE_HOME } from '../utils/roles'
 
 const REGISTER_ERRORS = {
   404: "L'inscription en ligne n'est pas ouverte. Demandez à votre magasin de créer votre compte.",
@@ -18,7 +17,6 @@ const REGISTER_ERRORS = {
 
 export function RegisterPage() {
   const { login } = useAuth()
-  const navigate = useNavigate()
 
   const mutation = useMutation({
     mutationFn: async (payload) => {
@@ -30,7 +28,6 @@ export function RegisterPage() {
       }
       return login({ email: payload.email, motDePasse: payload.motDePasse })
     },
-    onSuccess: (user) => navigate(ROLE_HOME[user.role], { replace: true }),
   })
 
   const { field, handleSubmit } = useForm({
