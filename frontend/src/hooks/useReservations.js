@@ -40,13 +40,13 @@ export const useCancelReservation = () => useApiMutation(reservationsService.can
 const DAYS_TO_TRY = 14
 const MAX_SUGGESTIONS = 3
 
-async function findFreeSlots({ magasin, materiel, dateDebut, dureeHeures }) {
+async function findFreeSlots({ magasin, materiel, dateDebut, dureeHeures, quantite }) {
   const candidates = Array.from({ length: DAYS_TO_TRY }, (_, index) =>
     addDays(dateDebut, index + 1).toISOString(),
   )
   const availability = await Promise.all(
     candidates.map((start) =>
-      reservationsService.checkAvailability({ magasin, materiel, dateDebut: start, dureeHeures }),
+      reservationsService.checkAvailability({ magasin, materiel, dateDebut: start, dureeHeures, quantite }),
     ),
   )
   return candidates.filter((_, index) => availability[index]).slice(0, MAX_SUGGESTIONS)
