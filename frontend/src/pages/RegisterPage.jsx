@@ -11,10 +11,8 @@ import { authService } from '../services/auth.service'
 import { registerSchema } from '../utils/formSchemas'
 import { ROLE_HOME } from '../utils/roles'
 
-const REGISTER_ERRORS = {
-  404: "L'inscription en ligne n'est pas ouverte. Demandez à votre magasin de créer votre compte.",
-  409: 'Cette adresse e-mail est déjà utilisée. Connectez-vous ou choisissez une autre adresse.',
-}
+const CONFLICT = 409
+const EMAIL_TAKEN = 'Cette adresse e-mail est déjà utilisée. Connectez-vous ou choisissez une autre adresse.'
 
 export function RegisterPage() {
   const { login } = useAuth()
@@ -25,8 +23,7 @@ export function RegisterPage() {
       try {
         await authService.register(payload)
       } catch (error) {
-        const message = REGISTER_ERRORS[error.status]
-        throw message ? new ApiError(message, { status: error.status }) : error
+        throw error.status === CONFLICT ? new ApiError(EMAIL_TAKEN, { status: CONFLICT }) : error
       }
       return login({ email: payload.email, motDePasse: payload.motDePasse })
     },
